@@ -1,0 +1,28 @@
+name: Update cask
+
+# Each release carries the cask that was tested with it. Publishing the release
+# makes that cask the one Homebrew installs.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release download "$TAG" --pattern proofr.rb --dir Casks --clobber
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/proofr.rb
+          git diff --cached --quiet || { git commit -m "Proofr ${TAG#v}"; git push; }
