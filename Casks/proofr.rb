@@ -1,6 +1,6 @@
 cask "proofr" do
-  version "1.0.1"
-  sha256 "0e72971eb54ae9319e8aea3cfedbff7dc8399d7b4d4bd20d90c38e13eb6e858d"
+  version "1.0.2"
+  sha256 "8f8f6fe18813ff3b29b6d26583a7080b5b26a11cb76d3d856cbd5d112b3fddeb"
 
   url "https://github.com/a1ex-var1amov/homebrew-proofr/releases/download/v#{version}/Proofr-#{version}.dmg"
   name "Proofr"
